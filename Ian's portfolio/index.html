@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================= */
+        /* BASIC RESET & GLOBAL STYLES */
+        /* ============================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* Smooth scrolling */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            color: #333;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark Mode Styles */
+        body.dark {
+            background-color: #121212;
+            color: #f1f1f1;
+        }
+
+        section {
+            padding: 80px 10%;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background-color: #3730a3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ============================= */
+        /* ABSTRACT SHAPES & DECORATIONS */
+        /* ============================= */
+
+        .shape {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: #4f46e5;
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 250px;
+            height: 250px;
+            background: #ff0080;
+            top: 50%;
+            right: 5%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: #ff8c00;
+            bottom: 20%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .shape-4 {
+            width: 280px;
+            height: 280px;
+            background: #40e0d0;
+            bottom: 10%;
+            right: 10%;
+            animation: float 9s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* Blob shapes */
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            opacity: 0.15;
+            mix-blend-mode: multiply;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #4f46e5, #ff0080);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: blob-animation 7s ease-in-out infinite;
+            top: -50px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #ff8c00, #40e0d0);
+            border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+            animation: blob-animation 8s ease-in-out infinite reverse;
+            bottom: -50px;
+            right: -100px;
+        }
+
+        @keyframes blob-animation {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+
+            75% {
+                transform: translate(30px, 30px) scale(1.1);
+            }
+        }
+
+        /* Grid background for sections */
+        .section-bg {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Floating dots */
+        .floating-dots {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #4f46e5;
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .dot-1 {
+            top: 20%;
+            left: 10%;
+            animation: drift 4s ease-in-out infinite;
+        }
+
+        .dot-2 {
+            top: 60%;
+            right: 15%;
+            background: #ff0080;
+            animation: drift 5s ease-in-out infinite reverse;
+        }
+
+        .dot-3 {
+            bottom: 20%;
+            left: 25%;
+            background: #ff8c00;
+            animation: drift 6s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, -20px);
+            }
+
+            50% {
+                transform: translate(-10px, 20px);
+            }
+
+            75% {
+                transform: translate(20px, 10px);
+            }
+        }
+
+        /* Line decoration */
+        .decoration-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4f46e5, transparent);
+            opacity: 0.5;
+        }
+
+        .line-1 {
+            width: 200px;
+            top: 30%;
+            left: 5%;
+            animation: slideright 4s ease-in-out infinite;
+        }
+
+        .line-2 {
+            width: 150px;
+            bottom: 40%;
+            right: 5%;
+            animation: slideleft 5s ease-in-out infinite;
+        }
+
+        @keyframes slideright {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(50px);
+            }
+        }
+
+        @keyframes slideleft {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(-50px);
+            }
+        }
+
+        /* ============================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 15px 10%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        body.dark nav {
+            background: rgba(18, 18, 18, 0.95);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        body.dark nav a {
+            color: #f1f1f1;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4f46e5;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: #4f46e5;
+            color: white;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 14px;
+            position: absolute;
+            right: 10%;
+            top: 15px;
+        }
+
+        /* ============================= */
+        /* PROGRESS BAR */
+        /* ============================= */
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #ff0080, #ff8c00);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            z-index: 999;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* ============================= */
+        /* BACK TO TOP BUTTON */
+        /* ============================= */
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 998;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            background: #3730a3;
+            transform: translateY(-5px);
+        }
+
+        /* ============================= */
+        /* TOGGLE BUTTON */
+        /* ============================= */
+
+        .toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .toggle-btn {
+            background: #4f46e5;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        }
+
+        /* ============================= */
+        /* HERO SECTION */
+        /* ============================= */
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10%;
+            margin-top: 60px;
+        }
+
+        .hero-left {
+            flex: 1;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero-left h1 {
+            font-size: 48px;
+            background: linear-gradient(135deg, #4f46e5, #ff0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .hero-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: slideInRight 0.8s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #ddd;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .arrow {
+            font-size: 24px;
+            margin-top: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ============================= */
+        /* CARD STYLES */
+        /* ============================= */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark .card {
+            background: #1e1e1e;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .animated-border {
+            position: relative;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        body.dark .animated-border {
+            background: #1e1e1e;
+        }
+
+        .animated-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 12px;
+            padding: 3px;
+            background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0, #ff0080);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: destination-out;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ============================= */
+        /* TOOLS SECTION */
+        /* ============================= */
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        body.dark .tool-card {
+            background: #1e1e1e;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+            color: #4f46e5;
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Tool Brand Colors */
+        .tools-grid a:nth-child(1) .tool-icon {
+            color: #333333;
+        }
+
+        .tools-grid a:nth-child(2) .tool-icon {
+            color: #4B96FF;
+        }
+
+        .tools-grid a:nth-child(3) .tool-icon {
+            color: #174EA6;
+        }
+
+        .tools-grid a:nth-child(4) .tool-icon {
+            color: #0078D4;
+        }
+
+        .tools-grid a:nth-child(5) .tool-icon {
+            color: #4285F4;
+        }
+
+        .tools-grid a:nth-child(6) .tool-icon {
+            color: #FF6B6B;
+        }
+
+        .tools-grid a:nth-child(7) .tool-icon {
+            color: #E63946;
+        }
+
+        .tools-grid a:nth-child(8) .tool-icon {
+            color: #00A67E;
+        }
+
+        .tools-grid a:nth-child(9) .tool-icon {
+            color: #007ACC;
+        }
+
+        .tools-grid a:nth-child(10) .tool-icon {
+            color: #8B60D9;
+        }
+
+        .tools-grid a:nth-child(11) .tool-icon {
+            color: #000000;
+        }
+
+        .tools-grid a:nth-child(12) .tool-icon {
+            color: #6C63FF;
+        }
+
+        .tool-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #4f46e5;
+        }
+
+        .tool-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        body.dark .tool-card p {
+            color: #aaa;
+        }
+
+        /* ============================= */
+        /* CONTACT SECTION */
+        /* ============================= */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark .contact-form {
+            background: #1e1e1e;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        body.dark .contact-form input,
+        body.dark .contact-form textarea {
+            background: #2a2a2a;
+            color: #f1f1f1;
+            border-color: #4f46e5;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 12px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+        }
+
+        .social-icons a {
+            margin: 0 10px;
+            font-size: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: #4f46e5;
+            transform: translateY(-5px) scale(1.2);
+        }
+
+        /* ============================= */
+        /* CHATBOT STYLES */
+        /* ============================= */
+
+        .chatbot-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4f46e5, #ff0080);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 997;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s ease-in-out infinite;
+            touch-action: none;
+            user-select: none;
+        }
+
+        @keyframes pulse-btn {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 8px 25px rgba(79, 70, 229, 0.6);
+            }
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.6);
+            animation: none;
+        }
+
+        .chatbot-tooltip {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chatbot-btn:hover .chatbot-tooltip {
+            opacity: 1;
+        }
+
+        .chatbot-modal {
+            display: none;
+            position: fixed;
+            bottom: 100px;
+            left: 100px;
+            width: 380px;
+            max-height: 600px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            z-index: 998;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body.dark .chatbot-modal {
+            background: #2a2a2a;
+        }
+
+        .chatbot-modal.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #4f46e5, #ff0080);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 10px;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .message.bot .message-content {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        body.dark .message.bot .message-content {
+            background: #444;
+            color: #f1f1f1;
+        }
+
+        .message.user .message-content {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .chatbot-input-area {
+            padding: 12px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 8px;
+        }
+
+        body.dark .chatbot-input-area {
+            border-top-color: #444;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        body.dark .chatbot-input {
+            background: #1e1e1e;
+            color: #f1f1f1;
+            border-color: #444;
+        }
+
+        .chatbot-input:focus {
+            border-color: #4f46e5;
+        }
+
+        .chatbot-send {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .chatbot-send:hover {
+            background: #3730a3;
+        }
+
+        .suggested-questions {
+            padding: 0 15px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .suggested-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .suggested-btn {
+            background: #444;
+            color: #f1f1f1;
+        }
+
+        .suggested-btn:hover {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* ============================= */
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+                margin-top: 80px;
+            }
+
+            .hero-right {
+                margin-top: 40px;
+            }
+
+            .hero-left h1 {
+                font-size: 36px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-direction: column;
+                padding: 15px 10%;
+            }
+
+            nav.mobile-open ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Abstract Shapes -->
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar"></div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar">
+        <button class="menu-toggle" id="menuToggle">Menu</button>
+        <ul id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <!-- Dark Mode Toggle Button -->
+    <div class="toggle-container">
+        <button class="toggle-btn" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    </div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero section-bg" id="home">
+        <div class="blob blob-1"></div>
+        <div class="decoration-line line-1"></div>
+        <div class="floating-dots dot-1"></div>
+        <div class="hero-left">
+            <h1>About Me</h1>
+            <p>
+                Hi, I’m Ian Solomon, an 18-year-old IT enthusiast passionate about understanding how technology works and how to protect it. I’m especially driven by cybersecurity—the challenge of identifying vulnerabilities, defending systems, and staying one step ahead of digital threats. I enjoy exploring networks, strengthening system security, and continuously sharpening my technical skills through hands-on learning. With a curious mindset, strong problem-solving ability, and a commitment to ethical practice, I aim to build a professional career in cybersecurity where I can help create safer and more secure digital environments.
+
+
+            </p>
+            <div class="arrow">⬇</div>
+            <p>Like what you see? Keep scrolling.</p>
+        </div>
+        <div class="hero-right">
+            <img src="Ian.JPG" alt="Profile Image" class="profile-img">
+        </div>
+    </section>
+
+    <!-- ================= EDUCATION SECTION ================= -->
+    <section id="education" class="section-bg">
+        <div class="floating-dots dot-2"></div>
+        <h2>Education Background</h2>
+        <div class="education-container">
+
+            <div class="card">
+                <h3>Kabianga High School</h3>
+                <p><strong>Course:</strong> Kenya Certificate of Secondary Education (KCSE)</p>
+
+                <br>
+            </div>
+
+            <div class="card">
+                <h3>Nextech Academy</h3>
+                <p><strong>Course:</strong> Digital Literacy & AI fundamentals</p>
+                <ul>
+                    <li>Digital Literacy Foundations</li>
+                    <li>Productivity Tools and collaboration</li>
+                    <li>Key Skills in AI and Cyber Security</li>
+                    <li>Computer and Internet System Essentials</li>
+                </ul>
+                <br>
+                <button class="btn-primary"
+                    onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });">View My
+                    Projects</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section id="projects" class="section-bg">
+        <div class="blob blob-2"></div>
+        <div class="decoration-line line-2"></div>
+        <div class="floating-dots dot-3"></div>
+        <h2>Ian's Projects</h2>
+        <div class="projects-grid">
+
+            <!-- Duplicate this card to add more projects -->
+            <div class="card animated-border">
+                <img src="thrift.png" alt="Thrift and Drip" class="card-image">
+                <h3 style="color: #4f46e5;">Thrift and Drip Business Plan</h3>
+                <p>Thrift and drip sells affordable, stylish second-hand clothing (thrift wear) in Nairobi, promoting
+                    sustainable fashion
+                    for young adults.</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary"
+                        onclick="window.open('https://docs.google.com/presentation/d/1jFHeHMT_LOPxO49JRm16qoH69qhH86R3/edit?usp=drive_link&ouid=106657583533354265425&rtpof=true&sd=true')">View
+                        Project</button>
+                </div>
+            </div>
+
+            <div class="card animated-border">
+                <img src="aitools.png" alt="AI Tool Comparison" class="card-image">
+                <h3 style="color: #4f46e5;">AI Tool Comparison</h3>
+                <p>In this project, I try out and provide a comprehensive comparison list of numerous Artificial
+                    Intelligence tools</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary"
+                        onclick="window.open('https://docs.google.com/spreadsheets/d/1A6k253KA1QytTpbeRgxnvhOM37OstvBp/edit?usp=drive_link&ouid=103986824885091155074&rtpof=true&sd=true')">View
+                        Project</button>
+                </div>
+            </div>
+
+            <div class="card animated-border">
+                <img src="coding.jpg" alt="Vibe Coding Project" class="card-image">
+                <h3 style="color: #4f46e5;">Vibe Coding Project</h3>
+                <p>Crafting a sleek, responsive portfolio website that showcases skills, projects, personality, and creativity with clean design and smooth interactions.</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="window.open('https://1drv.ms/u/c/bfab1ee4adcf8962/IQDRSyy9hGK8T6UfALMTlznwAZ6LHiXqqbl7iiNy0RW28VA?e=aYfIu0')">View Project</button>
+                </div>
+            </div>
+
+            <div class="card animated-border">
+                <img src="commandprompt.jpg" alt="Command Prompt Mastery" class="card-image">
+                <h3 style="color: #4f46e5;">Command Prompt Mastery</h3>
+                <p>Building and organizing files and folders using Command Prompt, mastering directory navigation, creation, management, and basic automation skills.</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="window.open('https://drive.google.com/file/d/1mrcIMo8S_4JPKi5Vo1pa6wyuLQoTtpVw/view?usp=drive_link')">View Project</button>
+                </div>
+            </div>
+
+            <div class="card animated-border">
+                <img src="warning.jpg" alt="Red Flags in Websites" class="card-image">
+                <h3 style="color: #2a0bd8;">Red Flags in websites</h3>
+                <p>This is a project identifying website red flags like suspicious URLs and security flaws to protect users from phishing and fraud..</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="window.open('https://share.google/nils7HaSZw9Z0kux7')">View Project</button>
+                </div>
+            </div>
+
+            <div class="card animated-border">
+                <img src="networking.jpg" alt="networking essentials" class="card-image">
+                <h3 style="color: #4f46e5;">networking essentials</h3>
+                <p>I did a course on networking learning the essentials of networking concepts and protocols.</p>
+                <div style="text-align: center;">
+                    <button class="btn-primary" onclick="window.open('https://www.netacad.com/site/us/en/learn/training-certifications/training/netacad/index.html')">View Project</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= TOOLS SECTION ================= -->
+    <section id="tools" class="section-bg">
+        <h2>Tools I have encountered to make work easier</h2>
+        <div class="tools-grid">
+
+            <a href="https://github.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fab fa-github"></i></div>
+                <h3>Git & GitHub</h3>
+                <p>Version control system for tracking code changes and collaborating on projects.</p>
+            </a>
+
+            <a href="https://www.whois.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-globe"></i></div>
+                <h3>WHOIS</h3>
+                <p>Domain lookup tool for retrieving registration information about websites.</p>
+            </a>
+
+            <a href="https://www.virustotal.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-shield-virus"></i></div>
+                <h3>VirusTotal</h3>
+                <p>Security analysis platform for scanning files and URLs for malware threats.</p>
+            </a>
+
+            <a href="https://www.office.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fab fa-microsoft"></i></div>
+                <h3>Microsoft Office Suite</h3>
+                <p>Productivity software for document creation, spreadsheets, and presentations.</p>
+            </a>
+
+            <a href="https://workspace.google.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fab fa-google"></i></div>
+                <h3>Google Workspace</h3>
+                <p>Cloud-based productivity tools for collaboration and document management.</p>
+            </a>
+
+            <a href="https://www.shodan.io" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-search"></i></div>
+                <h3>Shodan</h3>
+                <p>Search engine for discovering internet-connected devices and vulnerabilities.</p>
+            </a>
+
+            <a href="https://haveibeenpwned.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <h3>Have I Been Pwned</h3>
+                <p>Service to check if your email has been compromised in data breaches.</p>
+            </a>
+
+            <a href="https://chat.openai.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><img src="https://chat.openai.com/favicon.ico" alt="ChatGPT icon" style="width:64px;height:64px;border-radius:8px;display:inline-block;margin-bottom:12px;"></div>
+                <h3>ChatGPT</h3>
+                <p>AI assistant for writing, coding, analysis, and general problem-solving.</p>
+            </a>
+
+            <a href="https://code.visualstudio.com" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fab fa-microsoft"></i></div>
+                <h3>Visual Studio Code</h3>
+                <p>Versatile code editor for web development, scripting, and software development.</p>
+            </a>
+
+            <a href="https://futureboy.us/stegano/" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-lock"></i></div>
+                <h3>Futureboy Steganography</h3>
+                <p>Tool for hiding and extracting data within images using steganography.</p>
+            </a>
+
+            <a href="https://claude.ai" target="_blank" class="tool-card">
+                <div class="tool-icon"><img src="https://claude.ai/favicon.ico" alt="Claude icon" style="width:64px;height:64px;border-radius:8px;display:inline-block;margin-bottom:12px;"></div>
+                <h3>Claude</h3>
+                <p>Advanced AI assistant for detailed reasoning, analysis, and creative writing.</p>
+            </a>
+
+            <a href="https://labex.io" target="_blank" class="tool-card">
+                <div class="tool-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>LabEx.io</h3>
+                <p>Interactive platform for hands-on learning in cybersecurity and programming.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <!-- Resources Section -->
+    <style>
+        .resources-grid { display:flex; gap:24px; flex-wrap:wrap; justify-content:center; margin-top:20px; }
+        .resource-card { text-align:center; width:180px; padding:12px; border-radius:10px; background:transparent; transition:transform 0.25s ease, box-shadow 0.25s ease; text-decoration:none; color:inherit; }
+        .resource-card:hover { transform:translateY(-6px); box-shadow:0 10px 20px rgba(0,0,0,0.08); text-decoration:none; }
+        .resource-card img { display:block; margin:0 auto 10px; width:64px; height:64px; }
+        .resource-name { font-weight:600; color:var(--resource-color,#4f46e5); }
+        .resource-desc { font-size:13px; color:#666; line-height:1.3; margin-top:6px; }
+        body.dark .resource-card { background:transparent; }
+        body.dark .resource-desc { color:#bfbfbf; }
+    </style>
+
+    <section id="resources" class="section-bg">
+        <div class="animated-border card">
+            <h2>Resources</h2>
+            <div class="resources-grid">
+                <a class="resource-card" href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer">
+                    <img src="https://www.w3schools.com/favicon.ico" alt="W3Schools icon">
+                    <div class="resource-name">W3Schools</div>
+                    <div class="resource-desc">Easy-to-follow tutorials and references for HTML, CSS, JavaScript and more.</div>
+                </a>
+
+                <a class="resource-card" href="https://www.netacad.com" target="_blank" rel="noopener noreferrer">
+                    <img src="https://www.netacad.com/favicon.ico" alt="NetAcad icon">
+                    <div class="resource-name">NetAcad</div>
+                    <div class="resource-desc">Cisco Networking Academy — courses on networking, cybersecurity, and IT fundamentals.</div>
+                </a>
+
+                <a class="resource-card" href="https://labex.io" target="_blank" rel="noopener noreferrer">
+                    <img src="https://labex.io/favicon.ico" alt="LabEx icon">
+                    <div class="resource-name">LabEx</div>
+                    <div class="resource-desc">Hands-on labs and challenges for practicing cybersecurity and practical skills.</div>
+                </a>
+
+                <a class="resource-card" href="https://cve.org" target="_blank" rel="noopener noreferrer">
+                    <div style="font-size:64px;color:#e11d48;margin-bottom:10px;"><i class="fas fa-shield-alt"></i></div>
+                    <div class="resource-name">CVE</div>
+                    <div class="resource-desc">The Common Vulnerabilities and Exposures database — catalog of publicly known security vulnerabilities.</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-bg">
+        <h2>Contact Me</h2>
+
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <h3>Or connect with me on:</h3>
+        <div class="social-icons">
+            <!-- Replace # with your actual profile links -->
+            <a href="https://www.linkedin.com/in/ian-siele-200275284" target="_blank">LinkedIn</a>
+            <a href="https://github.com/IanSiele19" target="_blank">GitHub</a>
+            <a href="https://wa.me/254799545729" target="_blank">whatsapp</a>
+        </div>
+        <p>Email: sigmarian256@gmail.com</p>
+        <p>Phone: +254 799 545729</p>
+    </section>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // ===== Dark Mode =====
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+        }
+
+        // ===== Progress Bar =====
+        const progressBar = document.querySelector('.progress-bar');
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // ===== Back to Top Button =====
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== Navigation Bar =====
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('nav a');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            if (scrollTop > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // ===== Scroll Spy =====
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== Mobile Menu Toggle =====
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('mobile-open');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('mobile-open');
+            });
+        });
+
+        // ===== Stagger Animation for Cards =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.animation = `fadeInUp 0.6s ease forwards`;
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // ===== Contact Form Submission =====
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            e.target.reset();
+        });
+
+        // ===== Chatbot Functionality =====
+        function initChatbot() {
+            const chatbotBtn = document.getElementById('chatbotBtn');
+            const chatbotModal = document.getElementById('chatbotModal');
+            const chatbotClose = document.getElementById('chatbotClose');
+            const chatbotInput = document.getElementById('chatbotInput');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            const suggestedQuestions = document.getElementById('suggestedQuestions');
+
+            if (!chatbotBtn || !chatbotModal) {
+                console.warn('Chatbot elements not found');
+                return;
+            }
+
+            // Toggle chatbot modal
+            chatbotBtn.addEventListener('click', () => {
+                chatbotModal.classList.toggle('active');
+            });
+
+            chatbotClose.addEventListener('click', () => {
+                chatbotModal.classList.remove('active');
+            });
+
+            // Handle Enter key in input
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        // Wait for DOM to be fully loaded before initializing chatbot
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initChatbot);
+        } else {
+            initChatbot();
+        }
+
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase().trim();
+            
+            // Create keywords map with more flexible matching
+            const responseMap = [
+                {
+                    keywords: ['who', 'about'],
+                    response: "👋 I'm Ian Solomon, an 18-year-old IT enthusiast and aspiring cybersecurity professional. I'm passionate about understanding how technology works, identifying vulnerabilities, and building safer digital environments. I have a curious mindset and strong problem-solving abilities."
+                },
+                {
+                    keywords: ['cybersecurity', 'security', 'threat'],
+                    response: "Ian is deeply passionate about cybersecurity! He loves the challenge of identifying vulnerabilities, defending systems, and staying ahead of digital threats. This is his main area of focus and career goal."
+                },
+                {
+                    keywords: ['education', 'school', 'course', 'studied'],
+                    response: "Ian's Education:\n📚 Kabianga High School - Kenya Certificate of Secondary Education (KCSE)\n🎓 Nextech Academy - Digital Literacy & AI Fundamentals\n\nCourses included: Digital Literacy Foundations, Productivity Tools, AI & Cybersecurity Skills, and Computer/Internet System Essentials."
+                },
+                {
+                    keywords: ['project', 'work', 'created', 'built'],
+                    response: "Ian's Projects:\n1️⃣ Thrift and Drip - Sustainable fashion business plan for young adults in Nairobi\n2️⃣ AI Tool Comparison - Comprehensive analysis of various AI tools\n3️⃣ Vibe Coding - Responsive portfolio website showcase\n4️⃣ Command Prompt Mastery - File management and automation skills\n5️⃣ Red Flags in Websites - Identifying phishing and security threats\n6️⃣ Networking Essentials - Networking concepts and protocols course"
+                },
+                {
+                    keywords: ['tool', 'technology', 'software', 'use', 'using'],
+                    response: "Ian uses many tools to stay productive:\n🔧 Development: Git & GitHub, Visual Studio Code\n🛡️ Security: VirusTotal, Shodan, Have I Been Pwned, WHOIS\n🤖 AI: ChatGPT, Claude\n📊 Productivity: Microsoft Office Suite, Google Workspace\n🎓 Learning: LabEx.io\n🔐 Other: Steganography tools\n\nClick on the 'Tools' section to learn more!"
+                },
+                {
+                    keywords: ['github', 'git', 'version control'],
+                    response: "Git & GitHub are Ian's go-to tools for version control and collaboration. He uses them to track code changes, work on projects, and share his work with others."
+                },
+                {
+                    keywords: ['visual studio', 'vscode', 'editor', 'code editor'],
+                    response: "Visual Studio Code is Ian's preferred code editor. It's versatile for web development, scripting, and software development with excellent extensions and features."
+                },
+                {
+                    keywords: ['shodan', 'virustotal', 'whois'],
+                    response: "These are security research tools Ian uses:\n🔎 Shodan - Discovers internet-connected devices\n🛡️ VirusTotal - Scans files and URLs for malware\n🔗 WHOIS - Retrieves domain registration info"
+                },
+                {
+                    keywords: ['chatgpt', 'claude', 'ai assistant'],
+                    response: "Ian uses advanced AI assistants like ChatGPT and Claude for writing, coding, analysis, creative problem-solving, and learning new concepts efficiently."
+                },
+                {
+                    keywords: ['contact', 'reach', 'email', 'phone', 'connect'],
+                    response: "📞 Contact Ian:\n📧 Email: sigmarian256@gmail.com\n📱 Phone: +254 799 545729\n\nYou can also connect with him on LinkedIn, GitHub, and Instagram from the contact section at the bottom of the portfolio!"
+                },
+                {
+                    keywords: ['email', 'message', 'form'],
+                    response: "You can send Ian a message using the contact form at the bottom of the portfolio, or reach out directly at sigmarian256@gmail.com or +254 799 545729"
+                },
+                {
+                    keywords: ['skill', 'ability', 'good at'],
+                    response: "Ian's Key Skills:\n✅ Cybersecurity fundamentals and vulnerability identification\n✅ Network understanding and system security\n✅ Problem-solving and analytical thinking\n✅ Programming and coding\n✅ Command Prompt & system management\n✅ Web and software development\n✅ Quick learner with hands-on approach"
+                },
+                {
+                    keywords: ['passion', 'interested', 'interested in'],
+                    response: "Ian is passionate about cybersecurity, understanding technology, protecting digital systems, and helping create safer online environments. He's driven by curiosity and continuous learning!"
+                },
+                {
+                    keywords: ['experience', 'done', 'familiar'],
+                    response: "Ian has hands-on experience with cybersecurity concepts, network fundamentals, coding, system administration, security analysis, and various digital tools. He's always learning and improving!"
+                },
+                {
+                    keywords: ['help', 'assist', 'need'],
+                    response: "I'm here to help! You can ask me about:\n❓ Who Ian is and his background\n❓ His education and courses\n❓ Projects he's completed\n❓ Tools and technologies he uses\n❓ How to contact him\n❓ His skills and experience\n\nWhat would you like to know?"
+                },
+                {
+                    keywords: ['thanks', 'thank', 'appreciate'],
+                    response: "You're welcome! 😊 Is there anything else you'd like to know about Ian's portfolio or experience?"
+                },
+                {
+                    keywords: ['hi', 'hello', 'hey'],
+                    response: "Hello! 👋 Welcome to Ian's portfolio assistant. Feel free to ask me anything about Ian's background, education, projects, skills, tools, or how to reach him!"
+                },
+                {
+                    keywords: ['bye', 'goodbye', 'see you'],
+                    response: "Goodbye! 👋 Thanks for visiting Ian's portfolio. Feel free to reach out if you have any other questions!"
+                },
+                {
+                    keywords: ['portfolio', 'website', 'page'],
+                    response: "This is Ian's personal portfolio website showcasing his background, education, projects, and the tools he uses in cybersecurity and IT work. Explore the different sections to learn more!"
+                }
+            ];
+
+            // Find matching response
+            for (let item of responseMap) {
+                if (item.keywords.some(keyword => message.includes(keyword))) {
+                    return item.response;
+                }
+            }
+
+            // Default response
+            return "That's a great question! 🤔 I might not have specific information about that, but feel free to ask me about Ian's background, education, projects, tools, skills, or how to contact him. Is there anything specific you'd like to know?";
+        }
+
+        function sendMessage(message = null) {
+            const userMessage = message || chatbotInput.value.trim();
+            
+            if (!userMessage) return;
+
+            // Add user message
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'message user';
+            userMsgDiv.innerHTML = `<div class="message-content">${userMessage}</div>`;
+            chatbotMessages.appendChild(userMsgDiv);
+
+            // Clear input
+            chatbotInput.value = '';
+
+            // Hide suggested questions after first interaction
+            if (suggestedQuestions.style.display !== 'none') {
+                suggestedQuestions.style.display = 'none';
+            }
+
+            // Show typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.innerHTML = `<div class="message-content">...</div>`;
+            chatbotMessages.appendChild(typingDiv);
+
+            // Simulate delay for bot response
+            setTimeout(() => {
+                typingDiv.remove();
+                const botMessage = getBotResponse(userMessage);
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = 'message bot';
+                botMsgDiv.innerHTML = `<div class="message-content">${botMessage}</div>`;
+                chatbotMessages.appendChild(botMsgDiv);
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }, 500);
+
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // ===== Draggable Chatbot Button =====
+        let isDragging = false;
+        let currentX = 0;
+        let currentY = 0;
+        let initialX = 0;
+        let initialY = 0;
+
+        const chatbotBtnDrag = document.getElementById('chatbotBtn');
+
+        if (chatbotBtnDrag) {
+            chatbotBtnDrag.addEventListener('mousedown', startDrag);
+            chatbotBtnDrag.addEventListener('touchstart', startDrag);
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('touchmove', drag);
+            document.addEventListener('mouseup', stopDrag);
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        function startDrag(e) {
+            isDragging = true;
+            initialX = e.clientX ? e.clientX : e.touches[0].clientX;
+            initialY = e.clientY ? e.clientY : e.touches[0].clientY;
+
+            const rect = chatbotBtnDrag.getBoundingClientRect();
+            currentX = rect.left;
+            currentY = rect.top;
+        }
+
+        function drag(e) {
+            if (isDragging && chatbotBtnDrag) {
+                e.preventDefault();
+                
+                const currentMouseX = e.clientX ? e.clientX : e.touches[0].clientX;
+                const currentMouseY = e.clientY ? e.clientY : e.touches[0].clientY;
+
+                const deltaX = currentMouseX - initialX;
+                const deltaY = currentMouseY - initialY;
+
+                chatbotBtnDrag.style.left = (currentX + deltaX) + 'px';
+                chatbotBtnDrag.style.top = (currentY + deltaY) + 'px';
+                chatbotBtnDrag.style.transform = 'none';
+            }
+        }
+
+        function stopDrag() {
+            isDragging = false;
+        }
+
+        // ===== Chatbot Scroll Following =====
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const chatbotBtnElement = document.getElementById('chatbotBtn');
+            if (chatbotBtnElement && !isDragging) {
+                lastScrollY = window.scrollY;
+                // Keep button visible while scrolling
+                chatbotBtnElement.style.bottom = '30px';
+            }
+        });
+    </script>
+
+    <!-- ================= CHATBOT ================= -->
+    <button class="chatbot-btn" id="chatbotBtn">
+        💬
+        <span class="chatbot-tooltip">Chat with me!</span>
+    </button>
+
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <span>Ian's Portfolio Assistant</span>
+            <button class="chatbot-close" id="chatbotClose">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot">
+                <div class="message-content">Hi! 👋 I'm here to help you learn about Ian's portfolio. What would you like to know?</div>
+            </div>
+        </div>
+        <div class="suggested-questions" id="suggestedQuestions">
+            <button class="suggested-btn" onclick="sendMessage('Who is Ian?')">Who is Ian?</button>
+            <button class="suggested-btn" onclick="sendMessage('What projects has Ian done?')">What projects has Ian done?</button>
+            <button class="suggested-btn" onclick="sendMessage('What tools does Ian use?')">What tools does Ian use?</button>
+            <button class="suggested-btn" onclick="sendMessage('How to contact Ian?')">How to contact Ian?</button>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type a message...">
+            <button class="chatbot-send" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- ================= CHATBOT PLACEHOLDER ================= -->
+    <!-- Paste your chatbot embed code here before the closing body tag -->
+
+</body>
+
+</html>
